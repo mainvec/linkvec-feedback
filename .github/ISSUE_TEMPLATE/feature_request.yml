@@ -1,0 +1,39 @@
+name: Feature Request
+description: Suggest a new capability, networking improvement, or UX enhancement for Linkvec.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Service Tunnels (ServerLet / ClientLet / Weblet)
+        - Mesh VPN (NetLet / BrokerMesh)
+        - Desktop App & Tray
+        - CLI / Daemon / Automation
+        - Broker & Relay Infrastructure
+        - Packaging & OS Integration
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What workflow or problem are you trying to solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you'd like this to work.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered (optional)

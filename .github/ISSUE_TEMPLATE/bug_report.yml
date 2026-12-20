@@ -1,0 +1,83 @@
+name: Bug Report
+description: Report a tunnel issue, crash, UI bug, installer error, or CLI/daemon defect in Linkvec.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security & Privacy Notice:**
+        - **Do NOT report security vulnerabilities here.** Use [GitHub Private Vulnerability Reporting](https://github.com/mainvec/linkvec-feedback/security/advisories/new) or email `security@linkvec.com`.
+        - **Never paste private keys, broker passwords, daemon Bearer tokens, or network secrets.** Redact sensitive details before submitting.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Desktop App (Linkvec Desktop)
+        - CLI / Daemon (linkvec / linkvecd)
+        - TUN / NetLet VPN Mesh (linkvec-tun-helper)
+        - Signaling Broker (linkvec-broker)
+        - UDP Relay (linkvec-relay)
+        - Installer / Website (downloads.linkvec.com)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Linkvec Version
+      placeholder: e.g. v0.8.0-ea.1 (run `linkvec -v` or check Desktop About)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows (x64)
+        - Windows (ARM64)
+        - Linux (AppImage / .deb / CLI)
+        - Docker / Container
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly and include what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Start linkvecd...
+        2. Run...
+        3. Observe error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Error Output / Logs (optional)
+      description: Remove all private keys, tokens, broker credentials, and personal hostnames.
+      render: text
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Privacy & Security Checklist
+      options:
+        - label: I confirm this is NOT a security vulnerability (security bugs belong in Private Vulnerability Reporting).
+          required: true
+        - label: I have redacted all private keys, credentials, and tokens from this report.
+          required: true
